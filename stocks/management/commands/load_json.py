@@ -6,13 +6,16 @@ class Command(BaseCommand):
     def handle(self, *args, **kwargs):
         with open('stocks/data.json', 'r') as f:
             data = json.load(f)
-            for entry in data:
-                Stock.objects.create(
+            stocks = [
+                Stock(
                     date=entry["date"],
                     trade_code=entry["trade_code"],
-                    high=entry["high"],
-                    low=entry["low"],
-                    open=entry["open"],
-                    close=entry["close"],
-                    volume=int(entry["volume"].replace(",", ""))
+                    high=str(entry["high"]).replace(",", ""),
+                    low=str(entry["low"]).replace(",", ""),
+                    open=str(entry["open"]).replace(",", ""),
+                    close=str(entry["close"]).replace(",", ""),
+                    volume=int(str(entry["volume"]).replace(",", ""))
                 )
+                for entry in data
+            ]
+            Stock.objects.bulk_create(stocks, batch_size=1000)

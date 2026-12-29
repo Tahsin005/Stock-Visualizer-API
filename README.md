@@ -12,5 +12,3 @@ This is the backend for the Stock Data Visualization App, built using Django RES
 * **Database:** PostgreSQL
 * **Environment:** Virtual environment (venv)  
 * **Libraries:** Django, Django REST Framework, psycopg2 (for PostgreSQL)  
-
-
